@@ -53,7 +53,9 @@ button:active {
     background-color: purple;
 }
 
-.btn {
+.num,
+.math,
+.clear {
     width: 30%;
 }
 
