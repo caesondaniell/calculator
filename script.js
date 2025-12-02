@@ -9,11 +9,7 @@ for (const btn of btns) {
     btn.addEventListener("click", (clicked) => {
         switch (clicked.target.classList[1]) {
             case "clear":
-                display.textContent = "";
-                firstOperand = undefined;
-                secondOperand = undefined;
-                operation = undefined;
-                reset = 0;
+                clearAll();
                 break;
             case "equal":
                 if (!secondOperand) secondOperand = Number(display.textContent);
@@ -30,12 +26,7 @@ for (const btn of btns) {
                 setOperation(clicked.target.classList[2]);
                 break;
             case "num":
-                if (reset === 1) {
-                    display.textContent = "";
-                    operation = undefined;
-                    secondOperand = undefined;
-                    reset = 0;
-                }    
+                if (reset === 1) clearAll();    
                 display.textContent += clicked.target.textContent;
                 break;
         }
@@ -98,4 +89,12 @@ function calculate() {
     firstOperand = operation(firstOperand, secondOperand);
     display.textContent = firstOperand;
     reset = 1;
+}
+
+function clearAll() {
+    display.textContent = "";
+    firstOperand = undefined;
+    secondOperand = undefined;
+    operation = undefined;
+    reset = 0;
 }
