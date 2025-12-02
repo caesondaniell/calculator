@@ -12,21 +12,29 @@ for (const btn of btns) {
                 clearAll();
                 break;
             case "equal":
-                if (!secondOperand) secondOperand = Number(display.textContent);
+                if (!firstOperand || !operation) {
+                    return
+                } else if (!secondOperand) {
+                    secondOperand = Number(display.textContent);
+                };
                 calculate();
                 break;
             case "oper":
-                if (operation) {
+                if (operation && !secondOperand) {
                     secondOperand = Number(display.textContent);
                     calculate(); 
                 } else {
                     firstOperand = Number(display.textContent);
-                    display.textContent = "";
+                    reset = 1;
                 };
+                secondOperand = undefined;
                 setOperation(clicked.target.classList[2]);
                 break;
             case "num":
-                if (reset === 1) clearAll();    
+                if (reset === 1) {
+                    display.textContent = "";
+                    reset = 0;
+                }    
                 display.textContent += clicked.target.textContent;
                 break;
         }
@@ -51,6 +59,11 @@ function multiply(a, b) {
 }
 
 function divide(a, b) {
+    if (b === 0) {
+        alert("'Round these parts we don't divide by zero, partner.");
+        clearAll();
+        return;
+    }
     return Math.round((a / b) * 1000) / 1000;
 }
 
@@ -58,7 +71,12 @@ function exponentiate(a, b) {
     return Math.round((a ** b) * 1000) / 1000;
 }
 
-function root(a, b = 2) {
+function root(a, b) {
+    if (b === 0) {
+        alert("A zero root?! Not on my watch, buddy.");
+        clearAll();
+        return;
+    }
     return Math.round((a ** (1 / b)) * 1000) / 1000;
 }
 
