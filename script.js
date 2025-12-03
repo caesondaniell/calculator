@@ -11,6 +11,17 @@ for (const btn of btns) {
             case "clear":
                 clearAll();
                 break;
+            case "backspace":
+                if (display.textContent === "") return;
+                display.textContent = display.textContent.slice(0, -1);
+                break;
+            case "sign":
+                if (display.textContent.includes("-")) {
+                    display.textContent = display.textContent.slice(1);
+                } else {
+                    display.textContent = `-${display.textContent}`;
+                };
+                break;
             case "equal":
                 if (!firstOperand || !operation) {
                     return
@@ -20,6 +31,7 @@ for (const btn of btns) {
                 calculate();
                 break;
             case "oper":
+                if (display.textContent === "") return;
                 if (operation && !secondOperand) {
                     secondOperand = Number(display.textContent);
                     calculate(); 
@@ -36,6 +48,10 @@ for (const btn of btns) {
                     reset = 0;
                 }    
                 display.textContent += clicked.target.textContent;
+                break;
+            case "pcnt":
+                if (display.textContent === "") return;
+                display.textContent = Number(display.textContent) / 100;
                 break;
         }
         console.clear();

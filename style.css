@@ -63,6 +63,16 @@ button:active {
     color: whitesmoke;
 }
 
+sup {
+    font-size: 0.5em;
+}
+
+.sqrt sup {
+    position: relative;
+    top: -0.6em;
+    margin-right: -0.7em
+}
+
 .erasers {
     display: flex;
     justify-content: space-around;
