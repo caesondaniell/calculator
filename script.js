@@ -16,6 +16,7 @@ for (const btn of btns) {
                 display.textContent = display.textContent.slice(0, -1);
                 break;
             case "sign":
+                if (display.textContent === "") return;
                 if (display.textContent.includes("-")) {
                     display.textContent = display.textContent.slice(1);
                 } else {
@@ -63,15 +64,15 @@ for (const btn of btns) {
 }
 
 function add(a, b) {
-    return Math.round((a + b) * 1000) / 1000;
+    return a + b;
 }
 
 function subtract(a, b) {
-    return Math.round((a - b) * 1000) / 1000;
+    return a - b;
 }
 
 function multiply(a, b) {
-    return Math.round((a * b) * 1000) / 1000;
+    return a * b;
 }
 
 function divide(a, b) {
@@ -80,11 +81,11 @@ function divide(a, b) {
         clearAll();
         return;
     }
-    return Math.round((a / b) * 1000) / 1000;
+    return a / b;
 }
 
 function exponentiate(a, b) {
-    return Math.round((a ** b) * 1000) / 1000;
+    return a ** b;
 }
 
 function root(a, b) {
@@ -93,7 +94,7 @@ function root(a, b) {
         clearAll();
         return;
     }
-    return Math.round((a ** (1 / b)) * 1000) / 1000;
+    return a ** (1 / b);
 }
 
 function setOperation(choice) {
@@ -121,6 +122,9 @@ function setOperation(choice) {
 
 function calculate() {
     firstOperand = operation(firstOperand, secondOperand);
+    if ((firstOperand * 100000) % 1 !== 0) {
+        firstOperand = Math.round(firstOperand * 100000) / 100000;
+    };
     display.textContent = firstOperand;
     reset = 1;
 }
