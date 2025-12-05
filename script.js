@@ -44,7 +44,7 @@ for (const btn of btns) {
                 setOperation(clicked.target.classList[2]);
                 break;
             case "num":
-                if (reset === 1) {
+                if (reset === 1 || display.textContent === "0") {
                     display.textContent = "";
                     reset = 0;
                 };
@@ -57,7 +57,12 @@ for (const btn of btns) {
                     alert("Hey. Stop it.");
                     clearAll();
                 };
-                display.textContent = Number(display.textContent) / 100;
+                //Multiple consecutive presses of '%' zeroes out the display.
+                if (((Number(display.textContent) / 100) * 1000000) % 1 !== 0) {
+                    display.textContent = Math.round((Number(display.textContent) / 100) * 1000000) / 1000000;
+                } else {
+                    display.textContent = Number(display.textContent) / 100;
+                };
                 break;
             case "dec":
                 if (reset === 1) {
