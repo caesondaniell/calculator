@@ -54,6 +54,17 @@ for (const btn of btns) {
                 if (display.textContent === "") return;
                 display.textContent = Number(display.textContent) / 100;
                 break;
+            case "dec":
+                if (reset === 1) {
+                    display.textContent = "";
+                    reset = 0;
+                };
+                if (display.textContent.includes(".")) {
+                    return;
+                } else if (display.textContent === "") {
+                    display.textContent = "0."
+                } else display.textContent += clicked.target.textContent;
+                break;
         }
         console.clear();
         console.log(`reset = ${reset}`);
