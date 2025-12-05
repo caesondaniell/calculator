@@ -6,7 +6,7 @@ const btns = document.querySelectorAll("button");
 const display = document.querySelector(".display");
 
 for (const btn of btns) {
-    btn.addEventListener("click", (clicked) => {
+    btn.addEventListener("mousedown", (clicked) => {
         switch (clicked.target.classList[1]) {
             case "clear":
                 clearAll();
@@ -52,6 +52,10 @@ for (const btn of btns) {
                 break;
             case "pcnt":
                 if (display.textContent === "") return;
+                if (display.textContent.includes("e")) {
+                    alert("Hey. Stop it.");
+                    clearAll();
+                };
                 display.textContent = Number(display.textContent) / 100;
                 break;
             case "dec":
@@ -136,8 +140,13 @@ function calculate() {
     if ((firstOperand * 100000) % 1 !== 0) {
         firstOperand = Math.round(firstOperand * 100000) / 100000;
     };
-    display.textContent = firstOperand;
-    reset = 1;
+    if (String(firstOperand).length > 15) {
+        alert("Sorry, that result is too long for this little calculator to display.");
+        clearAll();
+    } else {
+        display.textContent = firstOperand;
+        reset = 1;
+    }
 }
 
 function clearAll() {
