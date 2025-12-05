@@ -47,7 +47,8 @@ for (const btn of btns) {
                 if (reset === 1) {
                     display.textContent = "";
                     reset = 0;
-                }    
+                };
+                if (display.textContent.length > 13) return;
                 display.textContent += clicked.target.textContent;
                 break;
             case "pcnt":
