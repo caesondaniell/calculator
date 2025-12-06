@@ -47,5 +47,38 @@
             </div>
         </div>
     </div>
+    <div class="instructions">
+        <h2>Special Buttons:</h2>
+        <ul>
+            <li class="item">
+                <div class="btn clear">C</div><span> Clear display and all memory.</span>
+            </li>
+            <li class="item">
+                <div class="btn backspace">&leftarrow;</div><span> Like a 'backspace' key. Does not clear memory.</span>
+            </li>
+            <li class="item">
+                <div class="btn pcnt math">&percnt;</div><span> Convert the value in the display to a percentage (i.e., divides by 100). Consecutive presses will eventually yield 0 due to rounding.</span>
+            </li>
+            <li class="item">
+                <div class="btn exp math">x<sup>y</sup></div><span> Raise <i>x</i> to the <i>y</i> power.</span>
+                <ul>
+                    <li class="sub-item">    
+                        5 &rightarrow; x<sup>y</sup> &rightarrow; 2 = 25 <br>(5<sup>2</sup>).
+                    </li>
+                </ul>
+            </li>
+            <li class="item last">
+                <div class="btn sqrt math"><sup>y</sup>&Sqrt;x</div><span> Find the <i>y</i> root of <i>x</i>.</span>
+                <ul>
+                    <li class="sub-item">
+                        25 &rightarrow; <span class="sqrt"><sup>y</sup>&Sqrt;x</span> &rightarrow; 2 = 5 <br>(square root of 25 is 5)
+                    </li>
+                    <li class="sub-item">
+                        8 &rightarrow; <span class="sqrt"><sup>y</sup>&Sqrt;x</span> &rightarrow; 3 = 2 <br>(cube root of 8 is 2)
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
 </body>
 </html>
