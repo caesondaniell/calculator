@@ -111,7 +111,7 @@ function divide(a, b) {
         alert("'Round these parts we don't divide by zero, partner.");
         clearAll();
         return;
-    }
+    } 
     return a / b;
 }
 
@@ -157,15 +157,17 @@ function setOperation(choice) {
 
 function calculate() {
     firstOperand = operation(firstOperand, secondOperand);
-    if ((firstOperand * 100000) % 1 !== 0) {
-        firstOperand = Math.round(firstOperand * 100000) / 100000;
-    };
-    if (String(firstOperand).length > 15) {
-        alert("Sorry, that result is too long for this little calculator to display.");
-        clearAll();
-    } else {
-        display.textContent = firstOperand;
-        reset = 1;
+    if (firstOperand !== undefined) {
+        if ((firstOperand * 100000) % 1 !== 0) {
+            firstOperand = Math.round(firstOperand * 100000) / 100000;
+        };
+        if (String(firstOperand).length > 15) {
+            alert("Sorry, that result is too long for this little calculator to display.");
+            clearAll();
+        } else {
+            display.textContent = firstOperand;
+            reset = 1;
+        }
     }
 }
 
