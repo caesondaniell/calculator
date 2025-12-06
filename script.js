@@ -24,12 +24,14 @@ for (const btn of btns) {
                 };
                 break;
             case "equal":
-                if (!firstOperand || !operation) {
-                    return
-                } else if (!secondOperand) {
-                    secondOperand = Number(display.textContent);
+                if (firstOperand !== undefined && operation) {
+                    if (secondOperand === undefined && reset === 0) {
+                        secondOperand = Number(display.textContent);
+                        calculate();
+                    } else if (secondOperand !== undefined && reset === 1) {
+                        calculate();
+                    } else return;
                 };
-                calculate();
                 break;
             case "oper":
                 if (display.textContent === "") return;
