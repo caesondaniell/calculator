@@ -35,17 +35,22 @@ for (const btn of btns) {
                 break;
             case "oper":
                 if (display.textContent === "") return;
-                if (operation && !secondOperand) {
-                    secondOperand = Number(display.textContent);
-                    calculate(); 
-                } else {
+                if (firstOperand === undefined) {
                     firstOperand = Number(display.textContent);
                     reset = 1;
+                } else if (operation && 
+                            secondOperand === undefined && 
+                            reset === 0) {
+                    secondOperand = Number(display.textContent);
+                    calculate(); 
                 };
                 secondOperand = undefined;
                 setOperation(clicked.target.classList[2]);
                 break;
             case "num":
+                if (reset === 1 && firstOperand && secondOperand && operation) {
+                    clearAll();
+                };
                 if (reset === 1 || display.textContent === "0") {
                     display.textContent = "";
                     reset = 0;
@@ -56,7 +61,7 @@ for (const btn of btns) {
             case "pcnt":
                 if (display.textContent === "") return;
                 if (display.textContent.includes("e")) {
-                    alert("Hey. Stop it.");
+                    alert("No. Stop that.");
                     clearAll();
                 };
                 //Multiple consecutive presses of '%' zeroes out the display.
@@ -64,6 +69,9 @@ for (const btn of btns) {
                     display.textContent = Math.round((Number(display.textContent) / 100) * 1000000) / 1000000;
                 } else {
                     display.textContent = Number(display.textContent) / 100;
+                };
+                if (reset === 1 && firstOperand && secondOperand && operation) {
+                    firstOperand = Number(display.textContent);
                 };
                 break;
             case "dec":
