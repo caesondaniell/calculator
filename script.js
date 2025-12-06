@@ -124,8 +124,12 @@ function root(a, b) {
         alert("A zero root?! Not on my watch, buddy.");
         clearAll();
         return;
-    }
-    return a ** (1 / b);
+    };
+    const answer = Math.abs(a) ** (1 / b);
+    if (a < 0) {
+        alert(`Looks like you had a negative number under the radical. Whoopsie! I went ahead and calculated it as if it was positive. Technically, to evaluate that expression you'd have to use the "imaginary number," and the result would be ${answer}i.`);
+    };
+    return answer;
 }
 
 function setOperation(choice) {
