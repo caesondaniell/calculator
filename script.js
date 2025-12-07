@@ -5,93 +5,111 @@ let reset = 0;
 const btns = document.querySelectorAll("button");
 const display = document.querySelector(".display");
 
-for (const btn of btns) {
-    btn.addEventListener("mousedown", (clicked) => {
-        switch (clicked.target.classList[1]) {
-            case "clear":
-                clearAll();
-                break;
-            case "backspace":
-                if (display.textContent === "") return;
-                display.textContent = display.textContent.slice(0, -1);
-                break;
-            case "sign":
-                if (display.textContent === "") return;
-                if (display.textContent.includes("-")) {
-                    display.textContent = display.textContent.slice(1);
-                } else {
-                    display.textContent = `-${display.textContent}`;
-                };
-                break;
-            case "equal":
-                if (firstOperand !== undefined && operation) {
-                    if (secondOperand === undefined && reset === 0) {
-                        secondOperand = Number(display.textContent);
-                        calculate();
-                    } else if (secondOperand !== undefined && reset === 1) {
-                        calculate();
-                    } else return;
-                };
-                break;
-            case "oper":
-                if (display.textContent === "") return;
-                if (firstOperand === undefined) {
-                    firstOperand = Number(display.textContent);
-                    reset = 1;
-                } else if (operation && 
-                            secondOperand === undefined && 
-                            reset === 0) {
-                    secondOperand = Number(display.textContent);
-                    calculate(); 
-                };
-                secondOperand = undefined;
-                setOperation(clicked.target.classList[2]);
-                break;
-            case "num":
-                if (reset === 1 && firstOperand && secondOperand && operation) {
-                    clearAll();
-                };
-                if (reset === 1 || display.textContent === "0") {
-                    display.textContent = "";
-                    reset = 0;
-                };
-                if (display.textContent.length > 13) return;
-                display.textContent += clicked.target.textContent;
-                break;
-            case "pcnt":
-                if (display.textContent === "") return;
-                if (display.textContent.includes("e")) {
-                    alert("No. Stop that.");
-                    clearAll();
-                };
-                //Multiple consecutive presses of '%' zeroes out the display.
-                if (((Number(display.textContent) / 100) * 1000000) % 1 !== 0) {
-                    display.textContent = Math.round((Number(display.textContent) / 100) * 1000000) / 1000000;
-                } else {
-                    display.textContent = Number(display.textContent) / 100;
-                };
-                if (reset === 1 && firstOperand && secondOperand && operation) {
-                    firstOperand = Number(display.textContent);
-                };
-                break;
-            case "dec":
-                if (reset === 1) {
-                    display.textContent = "";
-                    reset = 0;
-                };
-                if (display.textContent.includes(".")) {
-                    return;
-                } else if (display.textContent === "") {
-                    display.textContent = "0."
-                } else display.textContent += clicked.target.textContent;
-                break;
-        }
+btns.forEach(btn => {
+    btn.addEventListener("mousedown", () => {
+        buttonAction(btn);
+    });
+});
+
+btns.forEach(btn => {
+    btn.addEventListener("keyup", (e) => {
+        const keyMap = ["c", "Backspace", "%", "p", "r", "+", "-", "x", "/", "=", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "~",];
+        const buttonMatch = ["c", "Backspace", "%", "p", "r", "+", "-", "x", "/", "=", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "~",];
         console.clear();
-        console.log(`reset = ${reset}`);
-        console.log(`Operand 1 is ${firstOperand}`);
-        console.log(`Operand 2 is ${secondOperand}`);
-        console.log(`Operation is ${operation}`);
-    })
+        console.log(e);
+    });
+});
+
+function buttonAction(choice) {
+    switch (choice.classList[1]) {
+        case "clear":
+            clearAll();
+            break;
+        case "backspace":
+            if (display.textContent === "") return;
+            display.textContent = display.textContent.slice(0, -1);
+            break;
+        case "sign":
+            if (display.textContent === "") return;
+            if (display.textContent.includes("-")) {
+                display.textContent = display.textContent.slice(1);
+            } else {
+                display.textContent = `-${display.textContent}`;
+            };
+            break;
+        case "equal":
+            if (display.textContent === "") return;
+            if (firstOperand !== undefined && operation) {
+                if (secondOperand === undefined && reset === 0) {
+                    secondOperand = Number(display.textContent);
+                    calculate();
+                } else if (secondOperand !== undefined && reset === 1) {
+                    calculate();
+                } else return;
+            };
+            break;
+        case "oper":
+            if (display.textContent === "") return;
+            if (firstOperand === undefined) {
+                firstOperand = Number(display.textContent);
+                reset = 1;
+            } else if (operation && 
+                        secondOperand === undefined && 
+                        reset === 0) {
+                secondOperand = Number(display.textContent);
+                calculate(); 
+            };
+            if (Number(display.textContent) === (firstOperand * -1)) {
+                firstOperand *= -1;
+            };
+            secondOperand = undefined;
+            setOperation(choice.classList[2]);
+            break;
+        case "num":
+            if (reset === 1 && firstOperand && secondOperand && operation) {
+                clearAll();
+            };
+            if (reset === 1 || display.textContent === "0") {
+                display.textContent = "";
+                reset = 0;
+            };
+            if (display.textContent.length > 12) return;
+            display.textContent += choice.textContent;
+            break;
+        case "pcnt":
+            if (display.textContent === "") return;
+            if (display.textContent.includes("e")) {
+                alert("No. Stop that.");
+                clearAll();
+            };
+            //Multiple consecutive presses of '%' zeroes out the display.
+            if (((Number(display.textContent) / 100) * 1000000) % 1 !== 0) {
+                display.textContent = Math.round((Number(display.textContent) / 100) * 1000000) / 1000000;
+            } else {
+                display.textContent = Number(display.textContent) / 100;
+            };
+            if (reset === 1 && firstOperand && secondOperand && operation) {
+                firstOperand = Number(display.textContent);
+            };
+            break;
+        case "dec":
+            if (reset === 1) {
+                display.textContent = "";
+                reset = 0;
+            };
+            if (display.textContent.includes(".")) {
+                return;
+            } else if (display.textContent === "") {
+                display.textContent = "0."
+            } else display.textContent += ".";
+            break;
+    }
+    console.clear();
+    console.log(`reset = ${reset}`);
+    console.log(`Operand 1 is ${firstOperand}`);
+    console.log(`Operand 2 is ${secondOperand}`);
+    console.log(`Operation is ${operation}`);
+    console.log(choice);
 }
 
 function add(a, b) {
