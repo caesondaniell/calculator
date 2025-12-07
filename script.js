@@ -118,7 +118,6 @@ function buttonAction(choice) {
     console.log(`Operand 1 is ${firstOperand}`);
     console.log(`Operand 2 is ${secondOperand}`);
     console.log(`Operation is ${operation}`);
-    console.log(choice);
 }
 
 function add(a, b) {
