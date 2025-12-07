@@ -11,12 +11,18 @@ btns.forEach(btn => {
     });
 });
 
-btns.forEach(btn => {
-    btn.addEventListener("keyup", (e) => {
-        const keyMap = ["c", "Backspace", "%", "p", "r", "+", "-", "x", "/", "=", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "~",];
-        const buttonMatch = ["c", "Backspace", "%", "p", "r", "+", "-", "x", "/", "=", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "~",];
-        console.clear();
-        console.log(e);
+document.addEventListener("keyup", (e) => {
+    const keyMap = ["c", "Backspace", "%", "p", "r", "+", "-", "x", "*", "/", "=", "Enter", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "~"];
+    const buttonMatch = ["clear", "backspace", "pcnt", "exp", "sqrt", "add", "sub", "mlt", "mlt", "div", "equal", "equal", "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "dec", "sign"];
+    keyMap.forEach(key => {
+        if (key === e.key) {
+            const choice = buttonMatch[keyMap.indexOf(key)];
+            btns.forEach(btn => {
+                if (Array.from(btn.classList).includes(choice)) {
+                    buttonAction(btn);
+                };
+            });
+        };
     });
 });
 
@@ -87,6 +93,9 @@ function buttonAction(choice) {
                 display.textContent = Math.round((Number(display.textContent) / 100) * 1000000) / 1000000;
             } else {
                 display.textContent = Number(display.textContent) / 100;
+            };
+            if (display.textContent.length > 13) {
+                display.textContent = 0;
             };
             if (reset === 1 && firstOperand && secondOperand && operation) {
                 firstOperand = Number(display.textContent);
